@@ -1,6 +1,14 @@
 # codeanalyzer.yml — Manifest for Demo CodeAnalyzer Project
 language: node
 
+# User-defined naming and casing convention preferences:
+naming:
+  functions: camelCase
+  variables: camelCase
+  parameters: camelCase
+  classes: PascalCase
+  constants: UPPER_SNAKE_CASE
+
 node:
   packageManager: npm
   installArgs: "--ignore-scripts"
