@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.env
+lint-results.json
+test-results.json
+*.log

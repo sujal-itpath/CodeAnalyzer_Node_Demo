@@ -1,0 +1,38 @@
+# codeanalyzer.yml — Manifest for Demo CodeAnalyzer Project
+language: node
+
+node:
+  packageManager: npm
+  installArgs: "--ignore-scripts"
+
+  scripts:
+    install: "npm install"
+    build: "npm run build"
+    lint: "npx eslint src/ --format json --output-file lint-results.json"
+    test: "npx jest --json --outputFile test-results.json"
+
+  outputs:
+    lint: "lint-results.json"
+    test: "test-results.json"
+
+  environment:
+    NODE_ENV: "test"
+    CI: "true"
+
+  timeouts:
+    install: 300
+    build: 120
+    lint: 60
+    test: 180
+
+  security:
+    allowInstallScripts: false
+    allowNetwork: true
+
+  duplication:
+    minLines: 3
+    ignoreImports: true
+    ignoreDeclarationFiles: true
+    ignorePatterns:
+      - "**/*.test.*"
+      - "**/node_modules/**"
