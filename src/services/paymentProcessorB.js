@@ -20,7 +20,7 @@ class PaymentProcessorB {
     } else if (membershipLevel === 'SILVER') {
       tierMultiplier = 0.94;
     } else {
-      tierMultiplier = 1.0;
+      tierMultiplier = 1.1;
     }
 
     let tenureBonus = 0;
